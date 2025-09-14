@@ -1,63 +1,94 @@
-# MiView Dashboard
+# AI-Powered Ticketing and Analytics Dashboard
 
-A real-time market data and trading insights dashboard.
-
-## Deployment Instructions
-
-### Deploying to Vercel
-
-1. Install the Vercel CLI:
-
-```bash
-npm install -g vercel
-```
-
-2. Login to Vercel:
-
-```bash
-vercel login
-```
-
-3. Deploy the project:
-
-```bash
-vercel
-```
-
-### Manual Deployment
-
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Start the development server:
-
-```bash
-npm start
-```
-
-## Project Structure
-
-- `templates/index.html` - Main application file
-- `vercel.json` - Vercel deployment configuration
-- `package.json` - Project dependencies and scripts
+A centralized dashboard application that consolidates organizational tickets with AI-driven resolution capabilities and real-time analytics.
 
 ## Features
 
-- Real-time market data visualization
-- Oil price tracking
-- FX rates monitoring
-- Interactive charts
-- Chat interface for data queries
+- **Ticket Management System** - PostgreSQL-backed ticket tracking
+- **AI-Driven Resolution** - Automatic ticket resolution with OpenAI integration
+- **Human Escalation** - Smart escalation for complex issues
+- **Analytics Dashboard** - Real-time insights and metrics
+- **Approval Workflows** - Human-resolved ticket approval system
 
-## 1. Clone and install
+## Tech Stack
 
+- **Backend**: FastAPI (Python)
+- **Database**: PostgreSQL
+- **Frontend**: React with TypeScript
+- **AI**: OpenAI GPT-4
+- **Analytics**: Recharts for visualizations
+- **Containerization**: Docker & Docker Compose
+
+## Getting Started
+
+### Prerequisites
+
+- Docker and Docker Compose
+- Node.js 18+ (for local development)
+- Python 3.11+ (for local development)
+- OpenAI API Key
+
+### Installation
+
+1. Clone the repository and navigate to the project directory
+
+2. Set up environment variables:
 ```bash
-git clone https://github.com/youruser/miview-lite.git
-cd miview-lite/backend && python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env  # add your API keys
-cd ../frontend && npm install
+cp .env.example .env
+# Edit .env and add your OpenAI API key
 ```
+
+3. Start the application with Docker Compose:
+```bash
+docker-compose up --build
+```
+
+4. Access the application:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000
+- API Documentation: http://localhost:8000/docs
+
+### Development Setup
+
+For local development without Docker:
+
+1. Start PostgreSQL:
+```bash
+docker-compose up db
+```
+
+2. Install backend dependencies:
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+3. Install frontend dependencies:
+```bash
+cd frontend
+npm install
+npm start
+```
+
+## API Endpoints
+
+- `GET /api/tickets` - List all tickets with filtering
+- `POST /api/tickets` - Create new ticket
+- `GET /api/tickets/{id}` - Get ticket details
+- `PUT /api/tickets/{id}` - Update ticket
+- `POST /api/tickets/{id}/resolve` - Trigger AI resolution
+- `POST /api/tickets/{id}/approve` - Approve human resolution
+- `GET /api/analytics/summary` - Get analytics summary
+- `GET /api/analytics/trends` - Get ticket trends
+
+## Environment Variables
+
+- `OPENAI_API_KEY` - Your OpenAI API key
+- `DATABASE_URL` - PostgreSQL connection string
+- `JWT_SECRET` - Secret key for JWT tokens
+- `AI_MODEL` - OpenAI model to use (default: gpt-4)
+
+## License
+
+MIT
